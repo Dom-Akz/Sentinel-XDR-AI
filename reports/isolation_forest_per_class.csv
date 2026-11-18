@@ -1,0 +1,11 @@
+class,support,flagged_as_attack,rate,meaning
+Normal,37000,4637,0.12532432432432433,false-alarm rate (lower is better)
+Analysis,677,562,0.8301329394387001,detection rate = recall (higher is better)
+Backdoor,583,518,0.888507718696398,detection rate = recall (higher is better)
+DoS,4089,2501,0.61164098801663,detection rate = recall (higher is better)
+Exploits,11132,2938,0.26392382321236074,detection rate = recall (higher is better)
+Fuzzers,6062,1651,0.2723523589574398,detection rate = recall (higher is better)
+Generic,18871,18183,0.9635419426633459,detection rate = recall (higher is better)
+Reconnaissance,3496,514,0.14702517162471396,detection rate = recall (higher is better)
+Shellcode,378,66,0.1746031746031746,detection rate = recall (higher is better)
+Worms,44,8,0.18181818181818182,detection rate = recall (higher is better)

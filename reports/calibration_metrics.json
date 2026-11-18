@@ -1,0 +1,198 @@
+{
+  "is_synthetic": false,
+  "target": "P(attack) = 1 - P(Normal)",
+  "protocol": "Calibrator fitted on the validation split only (method chosen by 5-fold cross-validated Brier among none/sigmoid/isotonic); model refitted on the full de-duplicated training set and scored once on the official test file with the calibrator applied. The test file is never used to fit or choose anything.",
+  "models": {
+    "random_forest": {
+      "chosen_method": "isotonic",
+      "cv_brier_on_validation": {
+        "none": 0.04576085703980034,
+        "sigmoid": 0.045010212286302476,
+        "isotonic": 0.044926211555696496
+      },
+      "validation_in_sample": {
+        "before": {
+          "brier": 0.04576085703980034,
+          "ece": 0.013695050732975311,
+          "log_loss": 0.14312338931481558,
+          "mean_predicted": 0.5191834997287533,
+          "observed_attack_share": 0.5183775756450715
+        },
+        "after": {
+          "brier": 0.04433986497652335,
+          "ece": 1.2373388738383152e-17,
+          "log_loss": 0.13816344489390356,
+          "mean_predicted": 0.5183775756450715,
+          "observed_attack_share": 0.5183775756450715
+        }
+      },
+      "test": {
+        "before": {
+          "brier": 0.07709276195037329,
+          "ece": 0.08698371162297681,
+          "log_loss": 0.22094506704444603,
+          "mean_predicted": 0.6375837213397333,
+          "observed_attack_share": 0.5506000097167566
+        },
+        "after": {
+          "brier": 0.07728381690627699,
+          "ece": 0.08477839208969036,
+          "log_loss": 0.2231390753120144,
+          "mean_predicted": 0.6353784018064469,
+          "observed_attack_share": 0.5506000097167566
+        },
+        "binary_at_0.5_before": {
+          "threshold": 0.5,
+          "n": 82332,
+          "accuracy": 0.8709736190059758,
+          "precision": 0.8173307246429812,
+          "recall": 0.9860363540104121,
+          "f1": 0.8937923036162406,
+          "fpr": 0.27,
+          "fnr": 0.01396364598958793,
+          "tp": 44699,
+          "tn": 27010,
+          "fp": 9990,
+          "fn": 633,
+          "pr_auc": 0.9886044231236476,
+          "roc_auc": 0.9846825132177973,
+          "confusion_matrix": [
+            [
+              27010,
+              9990
+            ],
+            [
+              633,
+              44699
+            ]
+          ]
+        },
+        "binary_at_0.5_after": {
+          "threshold": 0.5,
+          "n": 82332,
+          "accuracy": 0.8795243647670408,
+          "precision": 0.8295888167079277,
+          "recall": 0.9831465631342098,
+          "f1": 0.899863712079148,
+          "fpr": 0.24743243243243243,
+          "fnr": 0.01685343686579017,
+          "tp": 44568,
+          "tn": 27845,
+          "fp": 9155,
+          "fn": 764,
+          "pr_auc": 0.9874024349431973,
+          "roc_auc": 0.9845750242654197,
+          "confusion_matrix": [
+            [
+              27845,
+              9155
+            ],
+            [
+              764,
+              44568
+            ]
+          ]
+        }
+      },
+      "brier_improved_on_test": false
+    },
+    "mlp_pytorch": {
+      "chosen_method": "isotonic",
+      "cv_brier_on_validation": {
+        "none": 0.049212602259161915,
+        "sigmoid": 0.049205494037303434,
+        "isotonic": 0.04914339931413209
+      },
+      "validation_in_sample": {
+        "before": {
+          "brier": 0.049212602259161915,
+          "ece": 0.0051990176821015465,
+          "log_loss": 0.15187715865598392,
+          "mean_predicted": 0.5222957620832285,
+          "observed_attack_share": 0.5183775756450715
+        },
+        "after": {
+          "brier": 0.0485704614945416,
+          "ece": 8.957651883030002e-18,
+          "log_loss": 0.14950084427101978,
+          "mean_predicted": 0.5183775756450715,
+          "observed_attack_share": 0.5183775756450715
+        }
+      },
+      "test": {
+        "before": {
+          "brier": 0.08269118592489959,
+          "ece": 0.09367591736638742,
+          "log_loss": 0.23640572295042242,
+          "mean_predicted": 0.6424844212082698,
+          "observed_attack_share": 0.5506000097167566
+        },
+        "after": {
+          "brier": 0.081143338154031,
+          "ece": 0.08922803245452254,
+          "log_loss": 0.23455178785334568,
+          "mean_predicted": 0.638198130227772,
+          "observed_attack_share": 0.5506000097167566
+        },
+        "binary_at_0.5_before": {
+          "threshold": 0.5,
+          "n": 82332,
+          "accuracy": 0.868228635281543,
+          "precision": 0.8180325752125874,
+          "recall": 0.9782934792199771,
+          "f1": 0.8910141142196997,
+          "fpr": 0.2666216216216216,
+          "fnr": 0.021706520780022942,
+          "tp": 44348,
+          "tn": 27135,
+          "fp": 9865,
+          "fn": 984,
+          "pr_auc": 0.9875113872015104,
+          "roc_auc": 0.9825514319578558,
+          "confusion_matrix": [
+            [
+              27135,
+              9865
+            ],
+            [
+              984,
+              44348
+            ]
+          ]
+        },
+        "binary_at_0.5_after": {
+          "threshold": 0.5,
+          "n": 82332,
+          "accuracy": 0.8709979108973425,
+          "precision": 0.8226829041554337,
+          "recall": 0.9760875319862349,
+          "f1": 0.8928438108498038,
+          "fpr": 0.25775675675675674,
+          "fnr": 0.02391246801376511,
+          "tp": 44248,
+          "tn": 27463,
+          "fp": 9537,
+          "fn": 1084,
+          "pr_auc": 0.9864800992427273,
+          "roc_auc": 0.9823683013729338,
+          "confusion_matrix": [
+            [
+              27463,
+              9537
+            ],
+            [
+              1084,
+              44248
+            ]
+          ]
+        }
+      },
+      "brier_improved_on_test": true
+    }
+  },
+  "limitations": [
+    "The calibrator is learned on the fit-split model and applied to the refitted model (approximation).",
+    "UNSW-NB15 test traffic differs from training traffic: a calibrator learned on validation may help less on test.",
+    "Only P(attack) is calibrated, not the confidence of the predicted attack type."
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "created_at": "2026-11-08T17:55:57+00:00",
+  "is_synthetic": false,
+  "model": "isolation_forest",
+  "role": "anomaly detector",
+  "threshold": 0.95,
+  "threshold_rule": "target false-alarm rate 0.050",
+  "fit_on": "normal",
+  "protocol": "Official train file -> de-duplicated -> 80/20 fit/validation split (same seed as train.py). Threshold chosen on validation only; model refitted on the full de-duplicated training set and scored once on the official test file. Binary (Normal vs Attack) only: an anomaly detector has no attack-class output, so no macro-F1. Per-class numbers are detection rates at the chosen threshold.",
+  "validation": {
+    "threshold": 0.95,
+    "n": 21548,
+    "accuracy": 0.5690551327269352,
+    "precision": 0.8316901408450704,
+    "recall": 0.21145926589077887,
+    "f1": 0.33718772305496075,
+    "fpr": 0.046058970899980727,
+    "fnr": 0.7885407341092211,
+    "tp": 2362,
+    "tn": 9900,
+    "fp": 478,
+    "fn": 8808,
+    "pr_auc": 0.7700018905575421,
+    "roc_auc": 0.8081267049141382,
+    "confusion_matrix": [
+      [
+        9900,
+        478
+      ],
+      [
+        8808,
+        2362
+      ]
+    ]
+  },
+  "test": {
+    "threshold": 0.95,
+    "n": 82332,
+    "accuracy": 0.720303162804256,
+    "precision": 0.8531572613845082,
+    "recall": 0.5943042442424777,
+    "f1": 0.7005850994669094,
+    "fpr": 0.12532432432432433,
+    "fnr": 0.40569575575752226,
+    "tp": 26941,
+    "tn": 32363,
+    "fp": 4637,
+    "fn": 18391,
+    "pr_auc": 0.7850041709606443,
+    "roc_auc": 0.8042784552288104,
+    "confusion_matrix": [
+      [
+        32363,
+        4637
+      ],
+      [
+        18391,
+        26941
+      ]
+    ]
+  },
+  "test_excluding_rows_seen_in_train": {
+    "threshold": 0.95,
+    "n": 73791,
+    "accuracy": 0.7268908132428074,
+    "precision": 0.8581316247429204,
+    "recall": 0.5670491074928783,
+    "f1": 0.6828646513604104,
+    "fpr": 0.10096262103129926,
+    "fnr": 0.43295089250712177,
+    "tp": 21697,
+    "tn": 31941,
+    "fp": 3587,
+    "fn": 16566,
+    "pr_auc": 0.7961384001108487,
+    "roc_auc": 0.8083591224539216,
+    "confusion_matrix": [
+      [
+        31941,
+        3587
+      ],
+      [
+        16566,
+        21697
+      ]
+    ]
+  },
+  "test_excluding_rows_seen_in_train_n": 73791,
+  "per_class_detection_test": {
+    "Normal": {
+      "support": 37000,
+      "flagged_as_attack": 4637,
+      "rate": 0.12532432432432433,
+      "meaning": "false-alarm rate (lower is better)"
+    },
+    "Analysis": {
+      "support": 677,
+      "flagged_as_attack": 562,
+      "rate": 0.8301329394387001,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Backdoor": {
+      "support": 583,
+      "flagged_as_attack": 518,
+      "rate": 0.888507718696398,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "DoS": {
+      "support": 4089,
+      "flagged_as_attack": 2501,
+      "rate": 0.61164098801663,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Exploits": {
+      "support": 11132,
+      "flagged_as_attack": 2938,
+      "rate": 0.26392382321236074,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Fuzzers": {
+      "support": 6062,
+      "flagged_as_attack": 1651,
+      "rate": 0.2723523589574398,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Generic": {
+      "support": 18871,
+      "flagged_as_attack": 18183,
+      "rate": 0.9635419426633459,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Reconnaissance": {
+      "support": 3496,
+      "flagged_as_attack": 514,
+      "rate": 0.14702517162471396,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Shellcode": {
+      "support": 378,
+      "flagged_as_attack": 66,
+      "rate": 0.1746031746031746,
+      "meaning": "detection rate = recall (higher is better)"
+    },
+    "Worms": {
+      "support": 44,
+      "flagged_as_attack": 8,
+      "rate": 0.18181818181818182,
+      "meaning": "detection rate = recall (higher is better)"
+    }
+  },
+  "threshold_sweep_validation": [
+    {
+      "threshold": 0.05,
+      "precision": 0.5313228368929268,
+      "recall": 1.0,
+      "f1": 0.6939396763271518,
+      "fpr": 0.9494122181537868,
+      "fnr": 0.0,
+      "fp": 9853,
+      "fn": 0
+    },
+    {
+      "threshold": 0.1,
+      "precision": 0.544293928467011,
+      "recall": 1.0,
+      "f1": 0.704909756405402,
+      "fpr": 0.9011370206205435,
+      "fnr": 0.0,
+      "fp": 9352,
+      "fn": 0
+    },
+    {
+      "threshold": 0.15,
+      "precision": 0.5585837875681352,
+      "recall": 1.0,
+      "f1": 0.7167837777136074,
+      "fpr": 0.8505492387743303,
+      "fnr": 0.0,
+      "fp": 8827,
+      "fn": 0
+    },
+    {
+      "threshold": 0.2,
+      "precision": 0.573644207066557,
+      "recall": 1.0,
+      "f1": 0.7290646824619803,
+      "fpr": 0.7999614569281172,
+      "fnr": 0.0,
+      "fp": 8302,
+      "fn": 0
+    },
+    {
+      "threshold": 0.25,
+      "precision": 0.5882662734358542,
+      "recall": 1.0,
+      "f1": 0.7407653027389084,
+      "fpr": 0.753324339949894,
+      "fnr": 0.0,
+      "fp": 7818,
+      "fn": 0
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.6033152173913043,
+      "recall": 0.9938227394807521,
+      "f1": 0.7508285424416639,
+      "fpr": 0.7033147041819233,
+      "fnr": 0.006177260519247985,
+      "fp": 7299,
+      "fn": 69
+    },
+    {
+      "threshold": 0.35,
+      "precision": 0.6135688157293095,
+      "recall": 0.9610564010743062,
+      "f1": 0.7489709063001465,
+      "fpr": 0.6514742724995182,
+      "fnr": 0.03894359892569382,
+      "fp": 6761,
+      "fn": 435
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.6264232785107536,
+      "recall": 0.93088630259624,
+      "f1": 0.7488926500774244,
+      "fpr": 0.5975139718635575,
+      "fnr": 0.06911369740376007,
+      "fp": 6201,
+      "fn": 772
+    },
+    {
+      "threshold": 0.45,
+      "precision": 0.6361261548263778,
+      "recall": 0.893822739480752,
+      "f1": 0.7432719151312116,
+      "fpr": 0.550298708807092,
+      "fnr": 0.10617726051924799,
+      "fp": 5711,
+      "fn": 1186
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.6476008463586104,
+      "recall": 0.8494180841539839,
+      "f1": 0.734905696913365,
+      "fpr": 0.4974947003276161,
+      "fnr": 0.1505819158460161,
+      "fp": 5163,
+      "fn": 1682
+    },
+    {
+      "threshold": 0.55,
+      "precision": 0.6623367198838896,
+      "recall": 0.8170993733213966,
+      "f1": 0.7316232464929859,
+      "fpr": 0.4483522836770091,
+      "fnr": 0.1829006266786034,
+      "fp": 4653,
+      "fn": 2043
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.6830738705738706,
+      "recall": 0.8013428827215756,
+      "f1": 0.7374969102743676,
+      "fpr": 0.40017344382347275,
+      "fnr": 0.19865711727842436,
+      "fp": 4153,
+      "fn": 2219
+    },
+    {
+      "threshold": 0.65,
+      "precision": 0.7063095045989995,
+      "recall": 0.7837063563115488,
+      "f1": 0.7429977932439314,
+      "fpr": 0.3507419541337445,
+      "fnr": 0.21629364368845122,
+      "fp": 3640,
+      "fn": 2416
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.7333047578225461,
+      "recall": 0.7658012533572068,
+      "f1": 0.7492007882636303,
+      "fpr": 0.29976874156870303,
+      "fnr": 0.2341987466427932,
+      "fp": 3111,
+      "fn": 2616
+    },
+    {
+      "threshold": 0.75,
+      "precision": 0.7621656167260111,
+      "recall": 0.7473589973142346,
+      "f1": 0.7546896894634543,
+      "fpr": 0.25101175563692424,
+      "fnr": 0.25264100268576545,
+      "fp": 2605,
+      "fn": 2822
+    },
+    {
+      "threshold": 0.8,
+      "precision": 0.7941058941058942,
+      "recall": 0.7116383169203223,
+      "f1": 0.7506137865911237,
+      "fpr": 0.19859317787627673,
+      "fnr": 0.2883616830796777,
+      "fp": 2061,
+      "fn": 3221
+    },
+    {
+      "threshold": 0.85,
+      "precision": 0.8257729632137215,
+      "recall": 0.6551477170993734,
+      "f1": 0.7306309904153354,
+      "fpr": 0.1487762574677202,
+      "fnr": 0.3448522829006267,
+      "fp": 1544,
+      "fn": 3852
+    },
+    {
+      "threshold": 0.9,
+      "precision": 0.8445297504798465,
+      "recall": 0.4726947179946285,
+      "f1": 0.6061301802318907,
+      "fpr": 0.09365966467527462,
+      "fnr": 0.5273052820053715,
+      "fp": 972,
+      "fn": 5890
+    },
+    {
+      "threshold": 0.95,
+      "precision": 0.8316901408450704,
+      "recall": 0.21145926589077887,
+      "f1": 0.33718772305496075,
+      "fpr": 0.046058970899980727,
+      "fnr": 0.7885407341092211,
+      "fp": 478,
+      "fn": 8808
+    }
+  ],
+  "fit_seconds": 1.2926416250011243,
+  "latency_ms_per_1000_flows": 31.40636500029359,
+  "model_size_mb": 0.6052150726318359,
+  "metadata": {
+    "model_name": "Isolation Forest",
+    "approach": "anomaly detection, fitted on normal flows",
+    "dataset_name": "UNSW-NB15",
+    "dataset_url": "https://research.unsw.edu.au/projects/unsw-nb15-dataset",
+    "is_synthetic": false,
+    "trained_at": "2026-11-08T17:55:57+00:00",
+    "train_rows": 107740,
+    "test_rows": 82332,
+    "seed": 42,
+    "threshold_rule": "target false-alarm rate 0.050",
+    "preprocess": "log",
+    "versions": {
+      "python": "3.13.18",
+      "scikit-learn": "1.9.1",
+      "numpy": "2.5.4",
+      "pandas": "3.1.1"
+    },
+    "hyperparameters": {
+      "bootstrap": false,
+      "contamination": "auto",
+      "max_features": 1.0,
+      "max_samples": 256,
+      "n_estimators": 200,
+      "n_jobs": -1,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "limitations": [
+    "UNSW-NB15 is lab-generated 2015 traffic with synthetic attacks; scores do not predict real-world performance.",
+    "An Isolation Forest only says 'unusual'; it cannot name the attack type.",
+    "Attacks that look like ordinary traffic (e.g. Analysis, Backdoor, Fuzzers) are expected to be detected poorly.",
+    "Reference scores come from the training Normal flows themselves (slightly optimistic)."
+  ]
+}

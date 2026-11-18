@@ -1,0 +1,44 @@
+{
+  "train_rows": 175341,
+  "test_rows": 82332,
+  "n_features": 42,
+  "numeric_features": 39,
+  "categorical_features": [
+    "proto",
+    "service",
+    "state"
+  ],
+  "class_counts_train": {
+    "Normal": 56000,
+    "Generic": 40000,
+    "Exploits": 33393,
+    "Fuzzers": 18184,
+    "DoS": 12264,
+    "Reconnaissance": 10491,
+    "Analysis": 2000,
+    "Backdoor": 1746,
+    "Shellcode": 1133,
+    "Worms": 130
+  },
+  "class_counts_test": {
+    "Normal": 37000,
+    "Generic": 18871,
+    "Exploits": 11132,
+    "Fuzzers": 6062,
+    "DoS": 4089,
+    "Reconnaissance": 3496,
+    "Analysis": 677,
+    "Backdoor": 583,
+    "Shellcode": 378,
+    "Worms": 44
+  },
+  "duplicate_rows_train_features": 74301,
+  "duplicate_rows_test_features": 28386,
+  "test_rows_with_features_also_in_train": 8541,
+  "test_rows_with_features_also_in_train_pct": 10.373852208132925,
+  "feature_vectors_with_conflicting_labels_in_train": 1772,
+  "missing_values_train": 0,
+  "label_vs_attack_cat_mismatch_train": 0,
+  "train_rows_after_dedup": 107740,
+  "train_duplicates_removed": 67601
+}

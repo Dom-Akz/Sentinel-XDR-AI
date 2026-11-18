@@ -1,0 +1,2 @@
+model,role,macro_f1,weighted_f1,accuracy,binary_precision,binary_recall,binary_f1,binary_fpr,binary_fnr,false_negatives,false_positives,pr_auc,recall_on_unseen_rows,fpr_on_unseen_rows,latency_ms_per_1000,fit_seconds
+isolation_forest,anomaly detector,,,0.720303162804256,0.8531572613845082,0.5943042442424777,0.7005850994669094,0.12532432432432433,0.40569575575752226,18391,4637,0.7850041709606443,0.5670491074928783,0.10096262103129926,31.40636500029359,1.2926416250011243

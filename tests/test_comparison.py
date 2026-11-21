@@ -92,6 +92,15 @@ def test_display_table_labels_and_blank_macro_f1_for_the_anomaly_detector(tmp_pa
     assert {"Missed attacks (FN)", "False alarms (FP)", "PR-AUC", "Fit time (s)"} <= set(t.columns)
 
 
+def test_accuracy_column_is_ten_class_and_blank_for_the_anomaly_detector(tmp_path):
+    df, _ = C.load_comparison(write_reports(tmp_path))
+    df.loc[df["model"] == "isolation_forest", "accuracy"] = 0.72      # an older CSV stored the BINARY accuracy here
+    t = C.display_table(df)
+    assert "Accuracy" not in t.columns and "Accuracy (10 classes)" in t.columns
+    assert t.loc[3, "Accuracy (10 classes)"] == "-"                   # never shown next to 10-class numbers
+    assert t.loc[1, "Accuracy (10 classes)"] == "0.800"
+
+
 def test_calibration_verdicts_say_better_worse_and_none():
     s = pd.DataFrame([
         {"model": "random_forest", "method": "isotonic", "brier_before": 0.10, "brier_after": 0.08,

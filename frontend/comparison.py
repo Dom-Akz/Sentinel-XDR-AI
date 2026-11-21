@@ -109,7 +109,12 @@ def display_table(df: pd.DataFrame) -> pd.DataFrame:
     """Readable column names; macro-F1 is '-' for models that do not predict attack classes."""
     out = pd.DataFrame({
         "Model": [f"{label(m)} ({r})" for m, r in zip(df["model"], df["role"])],
-        "Macro-F1": ["-" if pd.isna(v) else f"{v:.3f}" for v in df["macro_f1"]], "Accuracy": df["accuracy"], "Precision": df["binary_precision"],
+        "Macro-F1": ["-" if pd.isna(v) else f"{v:.3f}" for v in df["macro_f1"]],
+        # 10-class accuracy. An anomaly detector has no class output (its stored 'accuracy' is the binary one),
+        # so it gets '-' here instead of a number that would not be comparable.
+        "Accuracy (10 classes)": ["-" if (pd.isna(a) or pd.isna(m)) else f"{a:.3f}"
+                                  for a, m in zip(df["accuracy"], df["macro_f1"])],
+        "Precision": df["binary_precision"],
         "Recall": df["binary_recall"], "F1": df["binary_f1"], "FPR": df["binary_fpr"],
         "Missed attacks (FN)": df["false_negatives"], "False alarms (FP)": df["false_positives"],
         "PR-AUC": df["pr_auc"], "ms / 1000 flows": df["latency_ms_per_1000"], "Fit time (s)": df["fit_seconds"],
@@ -246,11 +251,11 @@ def _comparison_section(base: Path, reports_dir) -> None:
     for name in missing:
         st.info(f"Not shown yet: {HOW_TO_CREATE[name]} creates `{name}`.")
     fmt = {k: st.column_config.NumberColumn(format="%.3f") for k in
-           ("Accuracy", "Precision", "Recall", "F1", "FPR", "PR-AUC", "ms / 1000 flows", "Fit time (s)")}
+           ("Precision", "Recall", "F1", "FPR", "PR-AUC", "ms / 1000 flows", "Fit time (s)")}
     fmt.update({k: st.column_config.NumberColumn(format="%d") for k in ("Missed attacks (FN)", "False alarms (FP)")})
     st.dataframe(display_table(df), hide_index=True, width="stretch", column_config=fmt)
     st.caption("Binary columns treat Normal vs Attack at the default threshold. Macro-F1 is over the 10 classes; "
-               "it is '-' for the Isolation Forest, which only says 'unusual' and cannot name the attack. "
+               "so is the 10-class accuracy; both are '-' for the Isolation Forest, which only says 'unusual' and cannot name the attack. "
                "The Isolation Forest is tuned for a 5% false-alarm budget, the others for 0.5, so compare them "
                "with PR-AUC rather than with Recall alone.")
     left, right = st.columns(2)

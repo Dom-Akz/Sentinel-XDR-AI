@@ -1,6 +1,6 @@
 # Network Intrusion Detection - FastAPI + Streamlit
 
-**Soufiane Moussaoui - Farnani Ferdaousse, encadrant: M. Moumen Idriss, 5CIRA-G1**
+**Soufiane Moussaoui - Ferdaousse Farnani, encadrant: M. Moumen Idriss, 5CIRA-G1**
 
 Upload a CSV of network flows, click **Analyze**, get an AI verdict per flow (Normal / Attack), the attack
 category, a confidence score, a SHAP explanation, charts, and a downloadable result file.
@@ -260,3 +260,6 @@ network-ids/
 
 Ferdaousse 
 Soufiane
+## Contributors
+
+This project is developed collaboratively. Contributions include documentation improvements, testing, development, and security enhancements.

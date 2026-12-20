@@ -260,3 +260,6 @@ network-ids/
 
 Ferdaousse 
 Soufiane
+## Contributors
+
+This project is developed collaboratively. Contributions include documentation improvements, testing, development, and security enhancements.

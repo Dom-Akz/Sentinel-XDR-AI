@@ -256,3 +256,7 @@ network-ids/
   flows (default 25) and the dashboard explains single flows on demand.
 - `IDS_MODEL_DIR`, `IDS_MAX_ROWS` (default 200000), `IDS_MAX_UPLOAD_MB` (default 100) and `IDS_API_URL`
   (dashboard) are optional environment variables.
+## Contributors
+
+Ferdaousse 
+Soufiane
